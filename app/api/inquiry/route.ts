@@ -152,7 +152,7 @@ export async function POST(req: Request) {
         .join('');
       const html = `
         <div style="font-family:Arial,sans-serif;max-width:620px">
-          <div style="background:#090909;color:#fff;padding:18px 22px;border-bottom:4px solid #E21D2B">
+          <div style="background:#090909;color:#fff;padding:18px 22px;border-bottom:4px solid #22D41E">
             <strong style="font-size:18px">${TITLES[kind]}</strong><br/>
             <span style="color:#B8BDC5;font-size:13px">Ref ${reference} · via ${esc(SITE.url.replace(/^https?:\/\//, ''))} · ${lang === 'es' ? 'Spanish' : 'English'}</span>
           </div>

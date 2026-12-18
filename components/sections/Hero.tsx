@@ -7,6 +7,9 @@ import { useLang } from '../LanguageProvider';
 import { TireWheel } from '../ui/TireWheel';
 import { SITE } from '@/lib/site';
 import { useSiteData } from '../SiteDataProvider';
+import { INTRO_SECONDS } from '../ui/Loader';
+
+const D = INTRO_SECONDS - 0.35;
 
 export default function Hero() {
   const { t, lang } = useLang();
@@ -45,13 +48,27 @@ export default function Hero() {
       <div className="red-glow absolute -bottom-40 left-[-10%] -z-10 h-[520px] w-[720px] opacity-70" />
       <div className="red-glow absolute right-[-12%] top-[8%] -z-10 h-[640px] w-[640px] opacity-60" />
 
+      {/* Logo-style speed streaks + neon floor */}
+      <div className="speed-lines -z-10" aria-hidden>
+        {[
+          { top: '18%', w: '34vw', d: '3.2s', delay: '0.4s' },
+          { top: '29%', w: '18vw', d: '3.8s', delay: '1.6s', g: true },
+          { top: '47%', w: '42vw', d: '2.9s', delay: '2.4s' },
+          { top: '63%', w: '24vw', d: '3.5s', delay: '0.9s', g: true },
+          { top: '81%', w: '38vw', d: '3.1s', delay: '3.1s' },
+        ].map((l, i) => (
+          <i key={i} className={l.g ? 'g' : ''} style={{ top: l.top, width: l.w, ['--d' as string]: l.d, ['--delay' as string]: l.delay }} />
+        ))}
+      </div>
+      <div className="grid-floor pointer-events-none absolute inset-x-[-30%] bottom-[-18%] -z-10 h-[38%] opacity-40" aria-hidden />
+
       {/* Animated wheel */}
       <motion.div
         style={reduce ? undefined : { y: wheelY, opacity: fade }}
         className="pointer-events-none absolute -right-[38vw] top-[14%] -z-10 w-[86vw] max-w-[860px] opacity-40 sm:-right-[22vw] sm:w-[70vw] md:opacity-70 lg:-right-[8vw] lg:top-1/2 lg:w-[48vw] lg:-translate-y-1/2 lg:opacity-95"
       >
         <motion.div style={reduce ? undefined : { rotate: wheelRot }}>
-          <div className="animate-spin-slow drop-shadow-[0_40px_80px_rgba(226,29,43,0.35)]">
+          <div className="animate-spin-slow drop-shadow-[0_0_60px_rgba(34,212,30,0.35)]">
             <TireWheel className="h-auto w-full" />
           </div>
         </motion.div>
@@ -62,6 +79,7 @@ export default function Hero() {
           <motion.p
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: D }}
             className="mb-6 inline-flex max-w-full items-center gap-2 rounded-full border border-red/40 bg-red/10 px-4 py-1.5 text-sm text-white backdrop-blur"
           >
             <span className="h-2 w-2 shrink-0 animate-pulse rounded-full bg-red" />
@@ -73,7 +91,7 @@ export default function Hero() {
           </motion.p>
         )}
 
-        <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.1 }} className="eyebrow">
+        <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: D + 0.1 }} className="eyebrow">
           {t.hero.eyebrow}
         </motion.p>
 
@@ -81,10 +99,10 @@ export default function Hero() {
           {lines.map((l, i) => (
             <span key={l} className="block overflow-hidden pb-1">
               <motion.span
-                className={`block ${i === 1 ? 'text-red' : 'text-metal'}`}
+                className={`block ${i === 1 ? 'text-green-chrome italic' : 'shine-sweep italic'}`}
                 initial={reduce ? false : { y: '105%' }}
                 animate={{ y: 0 }}
-                transition={{ duration: 0.9, delay: 0.2 + i * 0.13, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: 0.9, delay: D + 0.2 + i * 0.13, ease: [0.22, 1, 0.36, 1] }}
               >
                 {l}
               </motion.span>
@@ -95,7 +113,7 @@ export default function Hero() {
         <motion.p
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.7 }}
+          transition={{ delay: D + 0.7 }}
           className="mt-6 max-w-xl text-base leading-relaxed text-silver sm:text-lg"
         >
           {t.hero.sub}
@@ -104,7 +122,7 @@ export default function Hero() {
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.85 }}
+          transition={{ delay: D + 0.85 }}
           className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap"
         >
           <a href="#finder" className="btn btn-red">
@@ -121,7 +139,7 @@ export default function Hero() {
         <motion.ul
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ delay: 1.05 }}
+          transition={{ delay: D + 1.05 }}
           className="mt-10 flex max-w-3xl flex-wrap gap-x-6 gap-y-3"
           aria-label="Highlights"
         >

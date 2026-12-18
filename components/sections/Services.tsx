@@ -77,7 +77,7 @@ export default function Services() {
             const s = t.services.items[id];
             return (
               <Reveal as="li" key={id} delay={(i % 3) * 0.08}>
-                <article className="group card relative flex h-full flex-col overflow-hidden transition duration-500 hover:-translate-y-1 hover:border-red/50 hover:shadow-[0_30px_60px_-30px_rgba(226,29,43,0.6)]">
+                <article className="group card neon-ring relative flex h-full flex-col overflow-hidden transition duration-500 hover:-translate-y-1 hover:border-red/50 hover:shadow-[0_30px_60px_-30px_rgba(34,212,30,0.6)]">
                   <div className="relative aspect-[16/10] overflow-hidden">
                     <Media img={IMG[id]} alt={s.title} className="h-full w-full transition duration-700 group-hover:scale-[1.07]" />
                     <div className="absolute inset-0 bg-gradient-to-t from-graphite via-graphite/30 to-transparent" />

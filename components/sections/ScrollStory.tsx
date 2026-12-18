@@ -79,7 +79,7 @@ export default function ScrollStory() {
             animate={{ opacity: active === 0 ? 1 : 0.08, scale: active === 0 ? 1.15 : 0.9 }}
             aria-hidden
           >
-            <div className="drop-shadow-[0_40px_80px_rgba(226,29,43,0.45)]">
+            <div className="drop-shadow-[0_40px_80px_rgba(34,212,30,0.45)]">
               <TireWheel className="h-auto w-full" />
             </div>
           </motion.div>

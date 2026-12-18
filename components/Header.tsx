@@ -20,7 +20,7 @@ export function LangSwitch({ compact = false }: { compact?: boolean }) {
           aria-pressed={lang === l}
           lang={l}
           className={`rounded-[2px] ${compact ? 'px-2 py-1' : 'px-2.5 py-1.5'} uppercase transition ${
-            lang === l ? 'bg-red text-white' : 'text-silver hover:text-white'
+            lang === l ? 'bg-red text-black' : 'text-silver hover:text-white'
           }`}
         >
           {l}
@@ -68,7 +68,7 @@ export default function Header({ onHome = true }: { onHome?: boolean }) {
 
   return (
     <>
-      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-red focus:px-4 focus:py-2">
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-red focus:text-black focus:px-4 focus:py-2">
         Skip to content
       </a>
       <header
@@ -79,11 +79,11 @@ export default function Header({ onHome = true }: { onHome?: boolean }) {
         <div className="wrap flex h-[76px] items-center gap-4">
           <a href={`${p}#top`} className="shrink-0" aria-label="Tire Zone 775 home">
             <img
-              src="/media/tirezone775-logo-sm.webp"
+              src="/media/tirezone-logo-sm.webp"
               alt="Tire Zone 775"
-              width={420}
-              height={215}
-              className={`w-auto transition-all duration-500 ${solid ? 'h-12' : 'h-14 sm:h-16'}`}
+              width={520}
+              height={288}
+              className={`logo-glow w-auto transition-all duration-500 hover:scale-105 ${solid ? 'h-11' : 'h-14 sm:h-[4.25rem]'}`}
             />
           </a>
 
@@ -201,7 +201,7 @@ export function MobileActionBar({ onHome = true }: { onHome?: boolean }) {
               href={href}
               {...(ext ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
               className={`flex h-[62px] flex-col items-center justify-center gap-1 font-display text-[0.82rem] font-semibold uppercase tracking-[0.12em] ${
-                hot ? 'bg-red text-white' : 'text-white/90'
+                hot ? 'bg-red text-black' : 'text-white/90'
               }`}
             >
               <Icon className={`h-5 w-5 ${hot ? '' : 'text-red'}`} aria-hidden />

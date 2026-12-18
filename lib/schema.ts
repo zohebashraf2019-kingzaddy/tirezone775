@@ -14,7 +14,7 @@ export function jsonLd() {
     description: en.meta.description,
     url: SITE.url,
     image: `${SITE.url}/media/og-image.jpg`,
-    logo: `${SITE.url}/media/tirezone775-logo.png`,
+    logo: `${SITE.url}/media/tirezone-logo.png`,
     telephone: SITE.phoneE164,
     email: SITE.email,
     priceRange: '$$',

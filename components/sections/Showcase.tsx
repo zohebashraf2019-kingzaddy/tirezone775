@@ -52,7 +52,7 @@ export default function Showcase() {
                 aria-selected={cat === c}
                 onClick={() => setCat(c)}
                 className={`min-h-[44px] whitespace-nowrap rounded-full border px-5 font-display text-[0.95rem] font-semibold uppercase tracking-[0.1em] transition ${
-                  cat === c ? 'border-red bg-red text-white' : 'border-white/15 text-silver hover:border-white/40 hover:text-white'
+                  cat === c ? 'border-red bg-red text-black' : 'border-white/15 text-silver hover:border-white/40 hover:text-white'
                 }`}
               >
                 {c === 'all' ? s.all : s.categories[c]}
@@ -74,7 +74,7 @@ export default function Showcase() {
                         <Media img={null} alt="" className="h-full w-full" />
                       )}
                       {p.condition && (
-                        <span className={`absolute left-3 top-3 rounded-full px-3 py-1 font-display text-xs font-bold uppercase tracking-[0.15em] ${p.condition === 'new' ? 'bg-red' : 'bg-white text-black'}`}>
+                        <span className={`absolute left-3 top-3 rounded-full px-3 py-1 font-display text-xs font-bold uppercase tracking-[0.15em] ${p.condition === 'new' ? 'bg-red text-black' : 'bg-white text-black'}`}>
                           {p.condition === 'new' ? s.condNew : s.condUsed}
                         </span>
                       )}

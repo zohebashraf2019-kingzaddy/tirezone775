@@ -18,14 +18,14 @@ export default function Footer({ onHome = true }: { onHome?: boolean }) {
       <div className="red-line absolute inset-x-0 top-0 h-[2px]" />
       <div className="wrap relative grid gap-12 md:grid-cols-2 lg:grid-cols-[1.4fr_0.8fr_1fr_1.1fr]">
         <div>
-          <img src="/media/tirezone775-logo-sm.webp" alt="Tire Zone 775" width={420} height={215} className="h-24 w-auto" loading="lazy" />
+          <img src="/media/tirezone-logo-sm.webp" alt="Tire Zone 775" width={520} height={288} className="logo-glow h-28 w-auto" loading="lazy" />
           <p className="mt-5 max-w-sm text-sm leading-relaxed text-silver">{t.footer.blurb}</p>
           <p className="display mt-5 text-2xl text-white">{t.hero.slogan}</p>
           <div className="mt-6 flex items-center gap-3">
-            <a href={SITE.facebook} target="_blank" rel="noopener noreferrer" aria-label="Tire Zone on Facebook" className="grid h-11 w-11 place-items-center rounded-[3px] border border-white/15 transition hover:border-red hover:bg-red">
+            <a href={SITE.facebook} target="_blank" rel="noopener noreferrer" aria-label="Tire Zone on Facebook" className="grid h-11 w-11 place-items-center rounded-[3px] border border-white/15 transition hover:border-red hover:bg-red hover:text-black">
               <Facebook className="h-5 w-5" />
             </a>
-            <a href={SITE.instagram} target="_blank" rel="noopener noreferrer" aria-label="Tire Zone on Instagram" className="grid h-11 w-11 place-items-center rounded-[3px] border border-white/15 transition hover:border-red hover:bg-red">
+            <a href={SITE.instagram} target="_blank" rel="noopener noreferrer" aria-label="Tire Zone on Instagram" className="grid h-11 w-11 place-items-center rounded-[3px] border border-white/15 transition hover:border-red hover:bg-red hover:text-black">
               <Instagram className="h-5 w-5" />
             </a>
             <LangSwitch />

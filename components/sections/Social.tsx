@@ -36,7 +36,7 @@ function Reel({ src, poster, className, label }: { src: string; poster: string; 
           ref.current?.play().catch(() => {});
         }}
         aria-label={muted ? 'Unmute video' : 'Mute video'}
-        className="absolute bottom-3 right-3 grid h-11 w-11 place-items-center rounded-full bg-black/60 backdrop-blur transition hover:bg-red"
+        className="absolute bottom-3 right-3 grid h-11 w-11 place-items-center rounded-full bg-black/60 backdrop-blur transition hover:bg-red hover:text-black"
       >
         {muted ? <VolumeX className="h-5 w-5" /> : <Volume2 className="h-5 w-5" />}
       </button>

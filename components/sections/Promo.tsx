@@ -17,7 +17,7 @@ export default function Promo() {
       <Reveal className="wrap">
         <div className="relative flex flex-col gap-6 overflow-hidden rounded-md border border-red/40 bg-gradient-to-r from-red/25 via-graphite to-graphite p-7 sm:flex-row sm:items-center sm:justify-between sm:p-9">
           <div className="flex gap-4">
-            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-[3px] bg-red"><Tag className="h-6 w-6" /></span>
+            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-[3px] bg-red text-black"><Tag className="h-6 w-6" /></span>
             <div>
               <p className="display text-4xl">{title}</p>
               {body && <p className="mt-2 max-w-2xl whitespace-pre-line text-silver">{body}</p>}

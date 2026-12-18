@@ -5,7 +5,7 @@
 :root {
   --carbon: #090909;
   --graphite: #151515;
-  --red: #e21d2b;
+  --red: #22d41e;
   --silver: #b8bdc5;
   --header-h: 76px;
 }
@@ -20,7 +20,7 @@ body {
   @apply bg-carbon font-sans text-white antialiased;
   overflow-x: clip;
 }
-::selection { background: var(--red); color: #fff; }
+::selection { background: var(--green); color: #000; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -44,7 +44,9 @@ body {
   .btn {
     @apply relative inline-flex min-h-[48px] items-center justify-center gap-2 overflow-hidden rounded-[3px] px-6 py-3 font-display text-[1.05rem] font-semibold uppercase tracking-[0.12em] transition duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:cursor-not-allowed disabled:opacity-60;
   }
-  .btn-red { @apply bg-red text-white shadow-[0_10px_40px_-10px_rgba(226,29,43,0.8)] hover:bg-red-glow hover:shadow-[0_14px_50px_-8px_rgba(226,29,43,0.95)]; }
+  .btn-red { @apply bg-red text-black shadow-[0_10px_40px_-10px_rgba(34,212,30,0.8)] hover:shadow-[0_14px_50px_-8px_rgba(34,212,30,0.95)]; }
+  .btn-red { background: linear-gradient(100deg, #0c9a1c 0%, #22d41e 45%, #5cff4f 100%); background-size: 180% 100%; background-position: 0% 0; transition: background-position .5s ease, box-shadow .3s ease, transform .3s ease; }
+  .btn-red:hover { background-position: 100% 0; transform: translateY(-1px); }
   .btn-red::after {
     content: ''; position: absolute; inset: 0;
     background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,0.28) 50%, transparent 70%);
@@ -98,16 +100,101 @@ body {
     linear-gradient(180deg, #2b2d31, #17181a);
 }
 .red-glow {
-  background: radial-gradient(ellipse at center, rgba(226,29,43,0.45), rgba(226,29,43,0) 65%);
+  background: radial-gradient(ellipse at center, rgba(34,212,30,0.45), rgba(34,212,30,0) 65%);
 }
 .text-metal {
   background: linear-gradient(180deg, #ffffff 0%, #d9dde3 45%, #8f959e 55%, #e9ecf0 100%);
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
-.red-line { background: linear-gradient(90deg, transparent, #E21D2B 20%, #E21D2B 80%, transparent); }
+.red-line { background: linear-gradient(90deg, transparent, #22D41E 20%, #22D41E 80%, transparent); }
 .noise::after {
   content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0.06; mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { scrollbar-width: none; }
+
+/* ============ Tire Zone brand effects ============ */
+.text-green-chrome {
+  background: linear-gradient(180deg, #7dff6e 0%, #22d41e 42%, #0c9a1c 52%, #2fe82a 78%, #12b81f 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.text-shine { position: relative; }
+.text-metal.text-shine, .text-green-chrome.text-shine {
+  background-size: 100% 100%, 250% 100%;
+}
+.shine-sweep {
+  background-image: linear-gradient(110deg, transparent 35%, rgba(255,255,255,0.85) 50%, transparent 65%), linear-gradient(180deg, #ffffff 0%, #d9dde3 45%, #8f959e 55%, #e9ecf0 100%);
+  background-size: 250% 100%, 100% 100%;
+  background-repeat: no-repeat;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: tz-shine 5.5s ease-in-out infinite;
+}
+@keyframes tz-shine { 0%, 55% { background-position: 160% 0, 0 0; } 100% { background-position: -60% 0, 0 0; } }
+
+/* speed lines like the logo */
+.speed-lines { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.speed-lines i {
+  position: absolute; height: 2px; border-radius: 2px; left: -40%;
+  background: linear-gradient(90deg, transparent, rgba(233,236,240,0.85) 70%, #fff);
+  animation: tz-streak var(--d, 2.6s) cubic-bezier(.6,0,.2,1) var(--delay, 0s) infinite;
+  opacity: 0;
+}
+.speed-lines i.g { background: linear-gradient(90deg, transparent, rgba(34,212,30,0.9) 70%, #7dff6e); box-shadow: 0 0 12px rgba(34,212,30,0.6); }
+@keyframes tz-streak { 0% { transform: translateX(0) scaleX(.4); opacity: 0; } 15% { opacity: 1; } 70% { opacity: .9; } 100% { transform: translateX(240vw) scaleX(1); opacity: 0; } }
+
+/* neon border that travels around cards */
+.neon-ring { position: relative; }
+.neon-ring::before {
+  content: ''; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: conic-gradient(from var(--ang, 0deg), transparent 0 70%, rgba(34,212,30,0.95) 85%, #e9ecf0 92%, transparent 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  animation: tz-ang 4s linear infinite; opacity: 0; transition: opacity .4s ease;
+}
+.neon-ring:hover::before { opacity: 1; }
+@property --ang { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+@keyframes tz-ang { to { --ang: 360deg; } }
+
+/* cursor-following spotlight on cards (vars set by SpotlightFX) */
+:where(.card) { --mx: 50%; --my: 50%; position: relative; }
+.card::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .35s ease;
+  background: radial-gradient(380px circle at var(--mx) var(--my), rgba(34,212,30,0.16), transparent 60%);
+}
+.card:hover::after { opacity: 1; }
+
+/* tread pattern divider */
+.tread {
+  height: 14px;
+  background:
+    repeating-linear-gradient(115deg, rgba(34,212,30,0.75) 0 6px, transparent 6px 18px),
+    linear-gradient(180deg, #0b0b0b, #121212);
+  -webkit-mask: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent);
+          mask: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent);
+  animation: tz-tread 1.2s linear infinite;
+  background-size: 36px 100%, 100% 100%;
+}
+@keyframes tz-tread { to { background-position: 36px 0, 0 0; } }
+
+/* logo idle float + glow pulse */
+.logo-glow { filter: drop-shadow(0 0 0 rgba(34,212,30,0)); animation: tz-logo-glow 3.6s ease-in-out infinite; }
+@keyframes tz-logo-glow { 0%,100% { filter: drop-shadow(0 0 6px rgba(34,212,30,0.25)); } 50% { filter: drop-shadow(0 0 22px rgba(34,212,30,0.55)); } }
+
+/* grid floor */
+.grid-floor {
+  background-image: linear-gradient(rgba(34,212,30,0.18) 1px, transparent 1px), linear-gradient(90deg, rgba(34,212,30,0.18) 1px, transparent 1px);
+  background-size: 60px 60px;
+  transform: perspective(600px) rotateX(62deg);
+  transform-origin: center top;
+  -webkit-mask: radial-gradient(ellipse at 50% 0%, #000 10%, transparent 70%);
+          mask: radial-gradient(ellipse at 50% 0%, #000 10%, transparent 70%);
+  animation: tz-floor 2.4s linear infinite;
+}
+@keyframes tz-floor { to { background-position: 0 60px, 0 0; } }
+
+body.tz-loading { overflow: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  .speed-lines, .grid-floor { display: none; }
+}

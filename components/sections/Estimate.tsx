@@ -123,7 +123,7 @@ export default function Estimate() {
               <ol className="grid grid-cols-3 border-b border-white/10" aria-label="Progress">
                 {e.steps.map((label, i) => (
                   <li key={label} aria-current={i === step ? 'step' : undefined} className="relative flex items-center justify-center gap-2 px-2 py-4">
-                    <span className={`grid h-8 w-8 place-items-center rounded-full font-display text-sm font-bold transition ${i < step ? 'bg-red text-white' : i === step ? 'bg-white text-black' : 'bg-white/10 text-muted'}`}>
+                    <span className={`grid h-8 w-8 place-items-center rounded-full font-display text-sm font-bold transition ${i < step ? 'bg-red text-black' : i === step ? 'bg-white text-black' : 'bg-white/10 text-muted'}`}>
                       {i < step ? <Check className="h-4 w-4" /> : i + 1}
                     </span>
                     <span className={`hidden font-display text-sm font-semibold uppercase tracking-[0.12em] sm:inline ${i === step ? 'text-white' : 'text-muted'}`}>{label}</span>
@@ -175,7 +175,7 @@ export default function Estimate() {
                             return (
                               <label key={id} className={`flex min-h-[52px] cursor-pointer items-center gap-3 rounded-[3px] border px-4 py-3 transition ${on ? 'border-red bg-red/10' : 'border-white/10 hover:border-white/30'}`}>
                                 <input type="checkbox" className="sr-only" checked={on} onChange={() => toggle(id)} />
-                                <span className={`grid h-5 w-5 shrink-0 place-items-center rounded-[3px] border ${on ? 'border-red bg-red' : 'border-white/30'}`}>
+                                <span className={`grid h-5 w-5 shrink-0 place-items-center rounded-[3px] border ${on ? 'border-red bg-red text-black' : 'border-white/30'}`}>
                                   {on && <Check className="h-3.5 w-3.5" />}
                                 </span>
                                 <span className="font-medium">{label}</span>

@@ -95,7 +95,7 @@ function Shell({ children, right }: { children: React.ReactNode; right?: React.R
       <header className="border-b border-white/10 bg-graphite">
         <div className="wrap flex h-16 items-center justify-between gap-4">
           <a href="/" className="flex items-center gap-3">
-            <img src="/media/tirezone775-logo-sm.webp" alt="Tire Zone 775" className="h-10 w-auto" />
+            <img src="/media/tirezone-logo-sm.webp" alt="Tire Zone 775" className="h-10 w-auto" />
             <span className="font-display text-lg font-bold uppercase tracking-[0.14em] text-silver">Staff Dashboard</span>
           </a>
           {right}
@@ -223,7 +223,7 @@ function Inquiries({ supa }: { supa: SupabaseClient }) {
 }
 
 function StatusPill({ s }: { s: InquiryStatus }) {
-  const c = { new: 'bg-red text-white', contacted: 'bg-amber-500/20 text-amber-300', quoted: 'bg-sky-500/20 text-sky-300', scheduled: 'bg-emerald-500/20 text-emerald-300', closed: 'bg-white/10 text-silver' }[s];
+  const c = { new: 'bg-red text-black', contacted: 'bg-amber-500/20 text-amber-300', quoted: 'bg-sky-500/20 text-sky-300', scheduled: 'bg-emerald-500/20 text-emerald-300', closed: 'bg-white/10 text-silver' }[s];
   return <span className={`rounded-full px-2.5 py-1 text-xs font-semibold uppercase tracking-[0.08em] ${c}`}>{s}</span>;
 }
 
@@ -372,7 +372,7 @@ function Inventory({ supa }: { supa: SupabaseClient }) {
           </div>
           <div className="field"><label className="label">Price (USD, optional)</label><input type="number" step="0.01" min="0" className="input" value={edit.price ?? ''} onChange={(e) => setEdit({ ...edit, price: e.target.value === '' ? null : Number(e.target.value) })} /></div>
           <div className="field"><label className="label">Sort order</label><input type="number" className="input" value={edit.sort ?? 0} onChange={(e) => setEdit({ ...edit, sort: Number(e.target.value) })} /></div>
-          <label className="flex items-center gap-3 self-end pb-3"><input type="checkbox" checked={edit.active} onChange={(e) => setEdit({ ...edit, active: e.target.checked })} className="h-5 w-5 accent-[#E21D2B]" /> Show on website</label>
+          <label className="flex items-center gap-3 self-end pb-3"><input type="checkbox" checked={edit.active} onChange={(e) => setEdit({ ...edit, active: e.target.checked })} className="h-5 w-5 accent-[#22D41E]" /> Show on website</label>
           <div className="field md:col-span-3">
             <label className="label">Photo</label>
             <div className="flex items-center gap-4">
@@ -435,12 +435,12 @@ function Content({ supa }: { supa: SupabaseClient }) {
     <div className="space-y-6">
       {msg && <p role="status" className="rounded border border-white/10 bg-white/5 p-3 text-sm">{msg}</p>}
       <Panel title="Announcement bar" sub="Short message shown at the top of the homepage." onSave={() => saveKey('announcement')}>
-        <label className="flex items-center gap-3"><input type="checkbox" className="h-5 w-5 accent-[#E21D2B]" checked={ann.enabled} onChange={(e) => setS({ ...s, announcement: { ...ann, enabled: e.target.checked } })} /> Show announcement</label>
+        <label className="flex items-center gap-3"><input type="checkbox" className="h-5 w-5 accent-[#22D41E]" checked={ann.enabled} onChange={(e) => setS({ ...s, announcement: { ...ann, enabled: e.target.checked } })} /> Show announcement</label>
         <Two a={ann.en} b={ann.es} la="English" lb="Spanish" onA={(v) => setS({ ...s, announcement: { ...ann, en: v } })} onB={(v) => setS({ ...s, announcement: { ...ann, es: v } })} />
         <div className="field"><label className="label">Link (optional, e.g. #estimate)</label><input className="input" value={ann.link || ''} onChange={(e) => setS({ ...s, announcement: { ...ann, link: e.target.value } })} /></div>
       </Panel>
       <Panel title="Promotion" sub="A highlighted promo card shown below the hero." onSave={() => saveKey('promotion')}>
-        <label className="flex items-center gap-3"><input type="checkbox" className="h-5 w-5 accent-[#E21D2B]" checked={promo.enabled} onChange={(e) => setS({ ...s, promotion: { ...promo, enabled: e.target.checked } })} /> Show promotion</label>
+        <label className="flex items-center gap-3"><input type="checkbox" className="h-5 w-5 accent-[#22D41E]" checked={promo.enabled} onChange={(e) => setS({ ...s, promotion: { ...promo, enabled: e.target.checked } })} /> Show promotion</label>
         <Two a={promo.title.en} b={promo.title.es} la="Title (English)" lb="Title (Spanish)" onA={(v) => setS({ ...s, promotion: { ...promo, title: { ...promo.title, en: v } } })} onB={(v) => setS({ ...s, promotion: { ...promo, title: { ...promo.title, es: v } } })} />
         <Two area a={promo.body.en} b={promo.body.es} la="Details (English)" lb="Details (Spanish)" onA={(v) => setS({ ...s, promotion: { ...promo, body: { ...promo.body, en: v } } })} onB={(v) => setS({ ...s, promotion: { ...promo, body: { ...promo.body, es: v } } })} />
       </Panel>

@@ -34,7 +34,7 @@ export default function Faq() {
                     className="flex w-full items-center justify-between gap-6 py-5 text-left font-display text-xl font-semibold uppercase tracking-[0.03em] transition hover:text-red sm:text-2xl"
                   >
                     {f.q}
-                    <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-full border transition ${isOpen ? 'rotate-45 border-red bg-red' : 'border-white/20'}`}>
+                    <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-full border transition ${isOpen ? 'rotate-45 border-red bg-red text-black' : 'border-white/20'}`}>
                       <Plus className="h-4 w-4" />
                     </span>
                   </button>

@@ -27,7 +27,7 @@ export default function WhyChoose() {
             return (
               <Reveal as="li" key={x} delay={(i % 2) * 0.06 + Math.floor(i / 2) * 0.05}>
                 <div className="group flex h-full items-center gap-4 rounded-md border border-white/[0.08] bg-white/[0.03] p-5 backdrop-blur transition hover:border-red/50 hover:bg-white/[0.06]">
-                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-[3px] bg-red/10 ring-1 ring-red/40 transition group-hover:bg-red">
+                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-[3px] bg-red/10 ring-1 ring-red/40 transition group-hover:bg-red group-hover:text-black">
                     <Icon className="h-6 w-6 text-red transition group-hover:text-white" aria-hidden />
                   </span>
                   <span className="font-medium leading-snug">{x}</span>
@@ -37,7 +37,7 @@ export default function WhyChoose() {
           })}
         </ul>
       </div>
-      <div className="mt-20 overflow-hidden border-y border-white/10 bg-red py-4" aria-hidden>
+      <div className="mt-20 overflow-hidden border-y border-white/10 bg-red py-4 text-black" aria-hidden>
         <div className="flex w-max animate-marquee gap-10 whitespace-nowrap font-display text-3xl font-bold uppercase tracking-[0.06em]">
           {[...strip, ...strip, ...strip, ...strip].map((s, i) => (
             <span key={i} className="flex items-center gap-10">

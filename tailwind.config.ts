@@ -8,7 +8,7 @@ export default {
         carbon: '#090909',
         graphite: '#151515',
         steel: '#1d1d1f',
-        red: { DEFAULT: '#E21D2B', dark: '#B3121E', glow: '#ff3040' },
+        red: { DEFAULT: '#22D41E', dark: '#0C9A1C', glow: '#5CFF4F' }, chrome: '#E9ECF0',
         silver: '#B8BDC5',
         muted: '#929292',
       },
